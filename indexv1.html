@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daksh Chawla — Specialist 2 Tech Lead & Agentic AI Engineer at HP | Connecting Dots, People, Technology, and Business.">
+  <title>Daksh Chawla — Agentic AI Engineer & Tech Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Elite Dark Theme Variables */
+      --bg: #050507;
+      --surface: rgba(255, 255, 255, 0.015);
+      --surface-hover: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #00f2ff;
+      --accent-glow: rgba(0, 242, 255, 0.15);
+      --accent-secondary: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #475569;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Manrope', system-ui, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
+    
+    /* AMBIENT MESH BACKGROUND */
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+    body::before {
+      content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle at 50% 30%, rgba(0, 242, 255, 0.03) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 40%);
+      z-index: -1; pointer-events: none;
+    }
+    
+    a { color: inherit; text-decoration: none; transition: all 0.3s var(--ease); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 5vw; position: relative; z-index: 1; }
+    section { padding: 140px 0; position: relative; }
+
+    /* SCROLL PROGRESS BAR */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; width: 0%; height: 2px;
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent));
+      z-index: 9999; box-shadow: 0 0 10px var(--accent); transition: width 0.1s ease-out;
+    }
+
+    /* CINEMATIC REVEAL ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(40px); transition: 1s var(--ease); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; }
+
+    /* ELITE NAVIGATION */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 35px 0; transition: all 0.5s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      padding: 15px 0; background: rgba(5, 5, 7, 0.7);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nw { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: var(--font-serif); font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nl { display: flex; gap: 40px; align-items: center; }
+    .nl a { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); }
+    .nl a:hover { color: var(--text-main); text-shadow: 0 0 15px rgba(255,255,255,0.4); }
+
+    /* SPOTLIGHT CARD EFFECT (APPLIED VIA JS) */
+    .spotlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .spotlight-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.04), transparent 40%);
+      z-index: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
+    /* HERO SECTION */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; }
+    .rank-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px; background: rgba(0, 242, 255, 0.05);
+      border: 1px solid rgba(0, 242, 255, 0.2);
+      color: var(--accent); font-size: 10px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 3px;
+      border-radius: 100px; margin-bottom: 35px;
+    }
+    .hn {
+      font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 1.05; margin-bottom: 20px;
+      font-family: var(--font-serif); font-weight: 600; letter-spacing: -2px;
+    }
+    .hn em { 
+      font-style: italic; font-weight: 400;
+      background: linear-gradient(90deg, var(--text-main), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      font-size: 12px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--text-dark); margin-bottom: 45px; display: block;
+    }
+    .hp-desc { font-size: 21px; color: var(--text-muted); max-width: 800px; margin-bottom: 55px; font-weight: 300; line-height: 1.6; }
+    
+    .hero-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .skill-tag {
+      padding: 10px 24px; background: transparent; border: 1px solid var(--border);
+      border-radius: 100px; font-size: 12px; font-weight: 700; color: var(--text-main);
+      text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s var(--ease); cursor: pointer;
+    }
+    .skill-tag:hover { border-color: var(--accent); background: var(--accent-glow); color: var(--accent); }
+
+    /* SECTION HEADERS */
+    .ey {
+      font-size: 11px; font-weight: 800; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--accent); display: flex; align-items: center; gap: 20px; margin-bottom: 20px;
+    }
+    .ey::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+    .sh { font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; line-height: 1.1; margin-bottom: 10px; letter-spacing: -1px; }
+    .subtitle-humor { font-size: 16px; color: var(--text-dark); font-style: italic; margin-bottom: 70px; display: block; font-family: var(--font-serif); }
+
+    /* EXPERIENCE TIMELINE */
+    .exp-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { padding: 50px; }
+    .exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+    .exp-title { font-size: 26px; font-weight: 700; font-family: var(--font-serif); letter-spacing: -0.5px; }
+    .exp-meta { color: var(--accent); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+    .exp-body ul { list-style: none; }
+    .exp-body li { margin-bottom: 18px; color: var(--text-muted); position: relative; padding-left: 30px; font-size: 15px; line-height: 1.8; }
+    .exp-body li::before { content: '→'; position: absolute; left: 0; color: var(--accent-secondary); font-weight: bold; font-family: system-ui; }
+    .exp-body strong { color: var(--text-main); font-weight: 600; }
+
+    /* ELITE MASONRY RECOMMENDATIONS */
+    .rec-grid { column-count: 3; column-gap: 30px; }
+    .rec-card { break-inside: avoid; display: flex; flex-direction: column; width: 100%; padding: 40px 35px; margin-bottom: 30px; }
+    .rec-text {
+      font-size: 14.5px; color: var(--text-muted); margin-bottom: 25px; line-height: 1.8;
+      font-family: var(--font-serif); font-style: italic;
+      display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; transition: all 0.4s ease;
+    }
+    .rec-text.expanded { -webkit-line-clamp: unset; }
+    
+    .read-more-btn {
+      color: var(--text-main); font-size: 10px; font-weight: 800; cursor: pointer; margin-bottom: 30px;
+      display: inline-flex; align-items: center; gap: 8px; letter-spacing: 2px; text-transform: uppercase;
+      transition: color 0.3s; align-self: flex-start;
+    }
+    .read-more-btn svg { width: 14px; height: 14px; transition: transform 0.4s var(--ease); stroke: var(--accent); }
+    .read-more-btn.open svg { transform: rotate(180deg); }
+    .read-more-btn:hover { color: var(--accent); }
+    
+    .rec-author { display: flex; align-items: center; gap: 18px; margin-top: auto; border-top: 1px solid var(--border); padding-top: 25px; }
+    .rec-avatar {
+      width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: var(--text-main); flex-shrink: 0;
+    }
+    .rec-name { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.2; letter-spacing: -0.3px; }
+    .rec-role { font-size: 12px; color: var(--text-dark); margin-top: 4px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* PATENTS GRID */
+    .patent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    .p-card { padding: 45px 40px; }
+    .p-tag { font-size: 10px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; display: block; letter-spacing: 2px; }
+    .p-title { font-size: 22px; font-weight: 600; margin-bottom: 15px; font-family: var(--font-serif); letter-spacing: -0.5px; }
+    .p-desc { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    /* SKILLS ARSENAL */
+    .arsenal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    .skill-card { padding: 45px 40px; }
+    .skill-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-main); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* CONTACT / FOOTER */
+    .contact-btn {
+      display: inline-block; padding: 20px 50px; background: var(--text-main); color: var(--bg); font-weight: 800;
+      text-transform: uppercase; letter-spacing: 2px; border-radius: 100px; margin-top: 40px; font-size: 12px;
+      transition: all 0.4s var(--ease);
+    }
+    .contact-btn:hover { background: var(--accent); color: #000; transform: translateY(-4px); box-shadow: 0 15px 30px var(--accent-glow); }
+    footer { padding: 60px 0; border-top: 1px solid var(--border); text-align: center; margin-top: 80px; }
+
+    /* RESPONSIVE */
+    @media(max-width: 1024px) { .rec-grid { column-count: 2; } }
+    @media(max-width: 768px) {
+      .rec-grid { column-count: 1; }
+      .container { padding: 0 8vw; }
+      .exp-item { padding: 35px 25px; }
+      .nl { display: none; }
+      .hn { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="navbar">
+  <div class="container nw">
+    <a href="#" class="logo">Daksh<span>.</span></a>
+    <div class="nl">
+      <a href="#experience">Impact</a>
+      <a href="#patents">Innovation</a>
+      <a href="#recommendations">Voices</a>
+      <a href="#skills">Arsenal</a>
+      <a href="#contact">Hire</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section id="hero" class="reveal">
+    <div class="container">
+      <div class="rank-badge">Specialist 2 — Tech Lead & Agentic AI Engineer</div>
+      <h1 class="hn">Engineering the<br><em>Intelligent Future</em>.</h1>
+      <span class="tagline">Connecting the dots • People • Technology • Business</span>
+      <p class="hp-desc">
+        Specializing in <strong>Agentic AI</strong> and <strong>High-Scale Systems Design</strong>. Leading technical strategy for <strong>HP Print AI</strong> — orchestrating the intersection of technology, business, and the occasional existential AI crisis at scale.
+      </p>
+      <div class="hero-links">
+        <a href="https://www.hp.com/us-en/newsroom/press-releases/2024/hp-print-ai.html" target="_blank" class="skill-tag spotlight-card" style="border-color:var(--border)">HP Newsroom Release</a>
+        <a href="https://www.tdcommons.org/cgi/viewcontent.cgi?article=9921&context=dpubs_series" target="_blank" class="skill-tag spotlight-card" style="border-color:var(--border)">Technical Disclosure</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="ey reveal">Professional Narrative</div>
+      <h2 class="sh reveal">Impact at <em>Scale</em></h2>
+      <span class="subtitle-humor reveal delay-1">(Fueled by copious amounts of coffee and clean architecture)</span>
+      
+      <div class="exp-grid">
+        <div class="exp-item spotlight-card reveal delay-1">
+          <div class="exp-header">
+            <div class="exp-title">Team Lead | Solution Integration — HP Print AI</div>
+            <div class="exp-meta">01/2024 — Present</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Led end-to-end design and implementation of a shared PDF platform, defining core abstractions, rendering engines, and extension points to support high-fidelity document generation.</li>
+              <li>Architected an end-to-end content processing pipeline including browser extension–based extraction, TypeScript-driven filtering, and LLM-powered content relevancy evaluation.</li>
+              <li>Implemented agent-based orchestration and edge rendering, using agents to coordinate multi-step content processing and execute client-side rendering.</li>
+              <li>Built agentic AI systems on the edge using <strong>Ollama</strong>, <strong>LangChain</strong>, and <strong>LangGraph</strong> combined with <strong>RAG</strong> and structured prompting.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item spotlight-card reveal delay-2">
+          <div class="exp-header">
+            <div class="exp-title">Team Lead | Specialist-2 — Perfect Output | HP Print AI</div>
+            <div class="exp-meta">01/2023 — 01/2024</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Built and shipped a “Perfect Output” solution for seamless web content printing via browser plugin.</li>
+              <li>Scaled a 6-member PoC into a 51-member project of record and a <strong>fully funded 101-member engineering division</strong>.</li>
+              <li>Delivered LLM-powered solutions, including natural-language “Talking Printer” workflows built with Python, React, C#, and MongoDB.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item spotlight-card reveal delay-1">
+          <div class="exp-header">
+            <div class="exp-title">Team Lead | Specialist-1 — Predifix as a Service | HP</div>
+            <div class="exp-meta">01/2021 — 01/2023</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Spearheading a cross-functional team of 11 to build an intuitive, globally accessible platform for data transformation, insights, and support.</li>
+              <li>Designed and architected a REST-based Platform-as-a-Service (PaaS) connecting content consumers and providers using Python and MongoDB on AWS.</li>
+              <li>Improved operational efficiency by streamlining issue-triaging workflows through REST architecture and i18n, significantly reducing customer support turnaround time.</li>
+              <li>Built a QR-based direct printing solution for secure document transmission directly to printers, removing intermediary transfers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item spotlight-card reveal delay-2">
+          <div class="exp-header">
+            <div class="exp-title">SW Engr Firmware I & II — Printer Firmware & Analytics | HP</div>
+            <div class="exp-meta">10/2016 — 10/2021</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Led a 10-member team to deliver web and control panel UIs for 40+ HP LaserJet Enterprise products, translating requirements into scalable designs.</li>
+              <li>Built a platform-independent, full-stack Engineering Analytics Dashboard using Flask, Python, and MongoDB to improve engineering decision-making.</li>
+              <li>Delivered core platform capabilities including a localization framework that reduced engineering effort from one month to 0.5 day and dynamic feature licensing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="patents">
+    <div class="container">
+      <div class="ey reveal">Innovation Pipeline</div>
+      <h2 class="sh reveal">Patents & <em>Honors</em></h2>
+      <div class="patent-grid">
+        <div class="p-card spotlight-card reveal delay-1">
+          <span class="p-tag">Patent Filed • 2024</span>
+          <div class="p-title">HP Print AI</div>
+          <div class="p-desc">Industry's first intelligent print experience scaling from Home to Large Format Printing.</div>
+        </div>
+        <div class="p-card spotlight-card reveal delay-2">
+          <span class="p-tag">Patent Filed</span>
+          <div class="p-title">Clean Print AI</div>
+          <div class="p-desc">Generative AI system for intelligent web content filtering and "Perfect Output" optimization.</div>
+        </div>
+        <div class="p-card spotlight-card reveal delay-1" style="border-top-color: #fbbf24;">
+          <span class="p-tag" style="color: #fbbf24;">Executive Award</span>
+          <div class="p-title">Banana Award</div>
+          <div class="p-desc">Highest peer recognition awarded by Mary Fish, Vice President of Imaging and Printing, HP Inc.</div>
+        </div>
+        <div class="p-card spotlight-card reveal delay-2">
+          <span class="p-tag">Research Collaboration</span>
+          <div class="p-title">EEG Signal Analysis</div>
+          <div class="p-desc">Analysis and classification of EEG signals in collaboration with IIT Indore.</div>
+        </div>
+        <div class="p-card spotlight-card reveal delay-1">
+          <span class="p-tag">In-Activated Patent</span>
+          <div class="p-title">Tray Page Prediction</div>
+          <div class="p-desc">Mechanism for predictive analysis of hardware resource management.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendations">
+    <div class="container">
+      <div class="ey reveal">Voices of Impact</div>
+      <h2 class="sh reveal">LinkedIn <em>Recommendations</em></h2>
+      <span class="subtitle-humor reveal delay-1">(Or: People who actually still reply to my Slack messages)</span>
+      
+      <div class="rec-grid">
+        
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"I have the pleasure of currently working with Daksh Chawla at HP, where he serves as a team lead in our department. Daksh is not only technically very skilled but also the best team lead I have had the opportunity to work with. His curiosity and work ethic are truly unmatched, and he consistently goes above and beyond to ensure the success of our projects. Daksh's dedication to his work is truly admirable, and his ability to lead and inspire his team is unparalleled. He is a true workaholic who is always willing to put in the extra effort to achieve our goals. I highly recommend Daksh for any leadership role in the tech industry, as his technical expertise and leadership skills make him a valuable asset to any team."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">AM</div>
+            <div>
+              <div class="rec-name">Arvind Malge</div>
+              <div class="rec-role">Full Stack AI Engineer at HP R&D</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-2">
+          <div class="rec-text">"I am writing to wholeheartedly recommend Daksh for any professional opportunity that comes their way. Having had the privilege of being mentored by him, I can confidently attest to his exceptional skills, work ethic, and character. Daksh consistently demonstrates a keen understanding of complex problems and delivers innovative solutions. He is not only a skilled professional but also an outstanding mentor. He invests time and effort in guiding and nurturing young professionals like me, helping them grow both personally and professionally. His leadership style is inclusive, encouraging, and motivating. He approaches challenges with unwavering positivity. He consistently goes above and beyond, putting in the extra effort to meet deadlines and exceed expectations. His dedication is commendable. He is not only talented but also a person of high integrity. He leads by example, demonstrating honesty, transparency, and respect in all interactions. Daksh has my highest recommendation, and I am confident that his contributions will continue to make a positive impact wherever he goes."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">GD</div>
+            <div>
+              <div class="rec-name">Gladies S Dominic</div>
+              <div class="rec-role">Lead Specialist Property Management</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"While working on a project related to re-architecting the full stack supporting a customer support chatbot, I found Daksh to be very questioning, presenting alternate ideas, bringing new viewpoints and with the right attitude to make this happen. He wrote the REST API document supporting a generic hierarchical data model, worked closely on the detailed design and he was instrumental in educating the other team members of the design and fully supporting them in the implementation of the same. Daksh also worked on the choice of the DB, the pros and cons of MongoDB vs. GraphDB and ensured the choice was well debated among senior architects and the managers. He was very patient in explaining his views, listening to the views of others, and also had to bridge the consumers of product with the new architecture, the APIs. He was the nodal person in getting the project to completion communicating with all the stakeholders including the ML teams. I have found him very hard working and diligently following things up to completion. He is very enterprising in coming up with new business ideas and participating in Hackathons to realize them with like-minded Engineers and in presenting papers on them."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">TK</div>
+            <div>
+              <div class="rec-name">Thalapathy Krishnamurthy</div>
+              <div class="rec-role">I automate human desires.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-2">
+          <div class="rec-text">"I strongly recommend Daksh as a mentor for anyone seeking to enhance their problem solving skills, learn to communicate complex ideas in a clear and concise manner, and have someone to rely on for help whenever required. Daksh's openness, motivation, self-drive and attention to detail make him an ideal mentor who is willing to go above and beyond his duties to help his mentees. I have had the privilege of working with him and can confidently say that he possesses exceptional technical skills, is an excellent communicator, and a dedicated mentor who is always willing to lend a hand."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">MK</div>
+            <div>
+              <div class="rec-name">Mashitha Nainukunnel Kareem</div>
+              <div class="rec-role">IT Analyst</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"Daksh is a detail oriented and approachable person. I have worked with Daksh since the day I joined HP as a graduate. His technical skills and zeal to understand the problem better by considering all different perspectives always motivated me to be a better engineer.During his time in the team, we collaborated for multiple requirements and he always explained the process he followed and intentions behind following a particular approach, this helped all the juniors to ramp up in the projects quickly. He was always focused on delivering the best feature to the customer and did a meticulous plan to keep the projects on track along with keeping all stack holders aligned. His humble nature and passion to collaborate and contribute has helped him build a wide network of people providing him with the right guidance and support . He is definitely a go to person for any professional or personal guidance."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">AM</div>
+            <div>
+              <div class="rec-name">Apoorva Busunur Mallikarjuna</div>
+              <div class="rec-role">Aerospace Engineering Masters | Ex-Hewlett Packard</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-2">
+          <div class="rec-text">"I have worked with Daksh for the past 5 years. His enthusiasm and attention to detail is something that I have admired and have learnt from as well. His journey from an inquisitive fresher in the industry to a confident engineer who leads the implementation of features that spans large number of teams across the globe is commendable. Being personally responsible for the quality of the product line as a whole I have especially noticed his dedication to quality and customer impact. Unlike many developers I have come across in my 18+ years in the industry, Daksh owns the quality of the deliverables he is responsible for and prefers to ask for inputs from the right persons rather than take the risk of implementing the wrong thing. All said and done I would love to have Daksh on my team and work with him at any point in the future."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">CL</div>
+            <div>
+              <div class="rec-name">Cassandra Lobo</div>
+              <div class="rec-role">Senior Development Manager @ King</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"Daksh and I had worked together for around four years. He possesses very good technical skills and leadership skills. The way he grooms the new folks in the team and elevates them is noteworthy. He demonstrates growth mindset in his day to day activities. He is a person any manager would love to have in his/her team."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">SB</div>
+            <div>
+              <div class="rec-name">Shinoj Bhaskaran</div>
+              <div class="rec-role">HP, WD, Siemens and IBS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-2">
+          <div class="rec-text">"Daksh sir is a very dedicated person when it comes to brushing up his skills in theoretical as well as in practical knowledge. He is one of the truest being who is always adamant to be a better and more skilled individual than he is today. His great problem solving skills and his attitude of never losing heart in crucial times makes him my senior not only in work but also in life. He has always guided me through problems whether it is project related or subject related. He is ever willing to guide and help those who approach him."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">RG</div>
+            <div>
+              <div class="rec-name">Rani Gupta</div>
+              <div class="rec-role">IoT | AWS | Java | Springboot</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"Daksh Chawla is very hardworking student. He has work as Secretary of SPIE Chapter of DIT University under the guidance of me. Where he has achieved many skills such as decision making skills, managing the events, managing the various teams across the DIT SPIE Chapter and other chapters of India. His academic performance is also remarkable. He has organize many workshops, chapter meets, conferences. etc during his tenure."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">SK</div>
+            <div>
+              <div class="rec-name">Dr. Santosh Kumar</div>
+              <div class="rec-role">Professor and Additional Dean - R&D (KLEF)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-2">
+          <div class="rec-text">"Daksh is a smart worker and has keen interest in subjects of his core branch. Besides owning the problem solving skills, he is also a very good learner. Sharp mind with bright understanding of theoretical knowledge makes him the perfect person to fit into the core industry. Some of his core values that I personally feel to appreciate working with him are: 1. Team Work 2. Problem Solving Skill 3. Optimization of resources 4. Optimistic I will recommend Daksh for areas of research and development."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">SK</div>
+            <div>
+              <div class="rec-name">Somnath Kapoor</div>
+              <div class="rec-role">Founding CEO - SolarAMC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"Daksh is a keen learner and he know how to implement the theoretical knowledge and bring them to work in practical. With his several different projects, be it related to Electronics or Mechanical he has performed his best. With his never say NO attitude, he has achieved his targets well on time. I wish him all the best for a bright successful carrier."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">AA</div>
+            <div>
+              <div class="rec-name">Arslan Ahmad</div>
+              <div class="rec-role">Senior Software Maintenance Engineer @ Red Hat</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-2">
+          <div class="rec-text">"Daksh is a very hard working student. He devotes time to formulate the understanding for the problem. He has been seeking guideance from me for more than 2 years now on the following projects Projects: • Designed and Fabricated the Concept of Wireless ON-OFF A.C supply For the Paralyzed Physically Challenged People without using Microcontroller. • Designed the mathematical model of Suspension System of Student Formula Car. • Designed and fabricated the driving and commanding module for the motion of 60kg Robot. • Analysis and Classification of Seizure and Seizure Free EEG Signals by using Empirical Mode Decomposition and Ensemble Empirical Mode Decomposition. • Currently working in a field of Brain Computer Interface to detect the Epileptic disorder in human beings. I wish him all the best for a successful professional and rewarding carrier."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">SS</div>
+            <div>
+              <div class="rec-name">Sandeep Sharma</div>
+              <div class="rec-role">Academic Planning, Research & Accreditations</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card spotlight-card reveal delay-1">
+          <div class="rec-text">"Daksh has a very good theoretical knowledge of the subject which is evident from his projects and his practical instinct is commendable. Though he is a student of Electronics Engineering but he never restricted himself to his core field only and tried to explore every possible realm of engineering. He has been a member of DIT Motoracing family and showed good conduct during the course of the project. He is a quick learner, disciplined and abide by the deadlines. He was not a team member, indeed a team maker and I recommend him for managerial positions in core technical industries."</div>
+          <div class="read-more-btn"><span>Read More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div class="rec-author">
+            <div class="rec-avatar">HT</div>
+            <div>
+              <div class="rec-name">HIMANSHU TYAGI</div>
+              <div class="rec-role">Quality Engineering Lead | Aerospace & Defense</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="ey reveal">Technical Arsenal</div>
+      <h2 class="sh reveal">Things I actively teach machines to do.</h2>
+      
+      <div class="arsenal-grid">
+        <div class="skill-card spotlight-card reveal delay-1">
+          <h3 style="color:var(--accent)">Agentic Intelligence</h3>
+          <div class="skill-list">
+            <span class="skill-tag">Agentic Design Patterns</span>
+            <span class="skill-tag">Claude Skill Development</span>
+            <span class="skill-tag">Claude Hooks & Pre-hooks</span>
+            <span class="skill-tag">Claude Commands & Tools</span>
+            <span class="skill-tag">LangChain & LangGraph</span>
+            <span class="skill-tag">Context Engineering</span>
+            <span class="skill-tag">Prompting / RAG</span>
+            <span class="skill-tag">Open AI API</span>
+            <span class ="skill-tag">Ollama</span>
+            <span class ="skill-tag">Agentic Orchestration</span>
+            <span class ="skill-tag">Edge AI Deployment</span>
+            <span class ="skill-tag">AI-Driven Content Processing</span>
+            <span class ="skill-tag">Model Context Protocol</span>
+            <span class ="skill-tag">Azure Gateway</span>
+            <span class ="skill-tag">Bedrock</span>
+            <span class ="skill-tag">Vector Databases: Qdrant</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight-card reveal delay-2">
+          <h3 style="color:var(--accent-secondary)">Systems & Architecture</h3>
+          <div class="skill-list">
+            <span class="skill-tag">System Design (HLD)</span>
+            <span class="skill-tag">Low-Level Design (LLD)</span>
+            <span class="skill-tag">Software Design Patterns</span>
+            <span class="skill-tag">Python (FastAPI/Django/Flask)</span>
+            <span class="skill-tag">C# (.NET)</span>
+            <span class="skill-tag">Rest APIs</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">Edge Deployment</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight-card reveal delay-1">
+          <h3 style="color:var(--text-main)">Full Stack Mastery</h3>
+          <div class="skill-list">
+            <span class="skill-tag">Full Stack Development</span>
+            <span class="skill-tag">React JS</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">HTML5 & CSS3</span>
+            <span class="skill-tag">Microservices</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Nodejs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="text-align: center;">
+    <div class="container reveal">
+      <div class="ey" style="justify-content: center;">Availability</div>
+      <h2 class="sh">Let's build the <em>next frontier</em>.</h2>
+      <span class="subtitle-humor">(Or just politely debate System Design over a call.)</span><br>
+      <a href="mailto:chawladaksh@outlook.com" class="contact-btn">Get In Touch</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p style="font-size:11px; color:var(--text-dark); letter-spacing:3px; text-transform: uppercase; font-weight: 800;">
+      © 2026 DAKSH CHAWLA — SPECIALIST 2 TECH LEAD.
+    </p>
+    <p style="font-size: 11px; color: var(--text-dark); margin-top: 10px; font-style: italic;">
+      Built with 10% caffeine, 90% prompt engineering.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Dynamic Card Glow Effect (Spotlight)
+  document.getElementById('cards-wrapper') || document.body.addEventListener('mousemove', e => {
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+
+  // Scroll Progress Bar & Navbar Blur
+  window.onscroll = function() {
+    const nav = document.getElementById('navbar');
+    if (window.pageYOffset > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    document.getElementById("progress-bar").style.width = scrolled + "%";
+  };
+
+  // Expandable Recommendation Logic with Intuitive Chevron
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.rec-card').forEach(card => {
+      const textNode = card.querySelector('.rec-text');
+      const btn = card.querySelector('.read-more-btn');
+      const btnText = btn.querySelector('span');
+      
+      // Calculate actual text height
+      const clone = textNode.cloneNode(true);
+      clone.style.display = 'block';
+      clone.style.webkitLineClamp = 'unset';
+      clone.style.position = 'absolute';
+      clone.style.visibility = 'hidden';
+      document.body.appendChild(clone);
+      
+      // Hide button if text is short
+      if (clone.clientHeight <= textNode.clientHeight + 5) {
+        btn.style.display = 'none';
+      }
+      document.body.removeChild(clone);
+
+      btn.addEventListener('click', function() {
+        textNode.classList.toggle('expanded');
+        this.classList.toggle('open');
+        btnText.textContent = textNode.classList.contains('expanded') ? 'Read Less' : 'Read More';
+      });
+    });
+
+    // Smooth Scroll Reveal
+    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  });
+</script>
+
+</body>
+</html>
